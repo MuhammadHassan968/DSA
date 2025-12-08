@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login · SmartCart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lato', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#1a1a1a',
+              gold: '#D4AF37',
+              light: '#f9f9f9',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-brand-light text-brand-dark h-screen flex items-center justify-center">
+  <div class="bg-white p-8 md:p-12 shadow-2xl w-full max-w-md border border-gray-100">
+    <div class="text-center mb-8">
+      <a href="/" class="text-3xl font-serif font-bold tracking-wider block mb-2">SMARTCART</a>
+      <p class="text-gray-500 text-sm uppercase tracking-widest">Welcome Back</p>
+    </div>
+
+    <form id="loginForm" class="space-y-6">
+      <div>
+        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Email Address</label>
+        <input type="email" id="email" name="email"
+          class="w-full border-b border-gray-300 py-2 outline-none focus:border-brand-gold transition-colors bg-transparent"
+          required />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Password</label>
+        <input type="password" id="password" name="password"
+          class="w-full border-b border-gray-300 py-2 outline-none focus:border-brand-gold transition-colors bg-transparent"
+          required />
+      </div>
+
+      <div class="flex items-center gap-4 pt-2">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="role" value="buyer" checked class="accent-brand-gold" />
+          <span class="text-sm">Buyer</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="role" value="admin" class="accent-brand-gold" />
+          <span class="text-sm">Admin</span>
+        </label>
+      </div>
+
+      <button type="submit"
+        class="w-full bg-brand-dark text-white py-4 uppercase tracking-widest text-xs font-bold hover:bg-brand-gold transition-colors mt-4">
+        Sign In
+      </button>
+    </form>
+
+    <div class="mt-8 text-center text-sm text-gray-500">
+      <p>Don't have an account? <a href="/signup.html"
+          class="text-brand-dark font-bold hover:text-brand-gold transition-colors">Sign Up</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Custom Dialog (Inline for standalone pages)
+    function showDialog(title, message, onConfirm = null) {
+      const existing = document.getElementById('customDialog');
+      if (existing) existing.remove();
+      const dialog = document.createElement('div');
+      dialog.id = 'customDialog';
+      dialog.className = 'fixed inset-0 z-[100] flex items-center justify-center px-4';
+      dialog.innerHTML = `
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity opacity-0" id="dialogBackdrop"></div>
+        <div class="bg-white p-8 md:p-10 shadow-2xl max-w-md w-full relative z-10 transform scale-95 opacity-0 transition-all duration-300 border border-gray-100" id="dialogContent">
+          <h3 class="text-2xl font-serif font-bold mb-4 text-brand-dark">${title}</h3>
+          <p class="text-gray-600 mb-8 leading-relaxed">${message}</p>
+          <div class="flex justify-end">
+            <button id="dialogOk" class="bg-brand-dark text-white px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-colors shadow-lg">Close</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(dialog);
+      requestAnimationFrame(() => {
+        document.getElementById('dialogBackdrop').classList.remove('opacity-0');
+        document.getElementById('dialogContent').classList.remove('scale-95', 'opacity-0');
+      });
+      document.getElementById('dialogOk').onclick = () => {
+        document.getElementById('dialogBackdrop').classList.add('opacity-0');
+        document.getElementById('dialogContent').classList.add('scale-95', 'opacity-0');
+        setTimeout(() => { dialog.remove(); if (onConfirm) onConfirm(); }, 300);
+      };
+    }
+  </script>
+  <script src="/js/login.js"></script>
+</body>
+
+</html>

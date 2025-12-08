@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders · SmartCart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1a1a1a',
+                            gold: '#D4AF37',
+                            light: '#f9f9f9',
+                            accent: '#8c8c8c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-brand-light text-brand-dark font-sans">
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <a href="/"
+                    class="text-lg md:text-2xl font-serif font-bold tracking-wider hover:text-brand-gold transition-colors">SMARTCART</a>
+                <span class="hidden sm:inline text-brand-gold text-base italic font-normal ml-2">My Orders</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="/" class="text-xs uppercase tracking-widest hover:text-brand-gold transition-colors">Back to
+                    Shop</a>
+                <button id="logoutBtn"
+                    class="text-xs uppercase tracking-widest hover:text-brand-gold transition-colors">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <div class="mb-8">
+            <h1 class="text-3xl font-serif font-bold mb-2">Order History</h1>
+            <p class="text-gray-500">Track the status of your orders</p>
+        </div>
+
+        <!-- User Summary (Moved outside to prevent overwrite) -->
+        <div id="userSummary" class="bg-brand-dark text-white p-6 rounded shadow-lg mb-8">
+            <h2 class="text-xl font-serif font-bold mb-4">Your Shopping Stats</h2>
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-gray-400">Total Orders</p>
+                    <p class="text-3xl font-bold" id="summaryCount">0</p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-gray-400">Total Spent</p>
+                    <p class="text-3xl font-bold text-brand-gold" id="summaryTotal">$0.00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations Section -->
+        <!-- Recommendations Section REMOVED -->
+
+        <div id="ordersContainer" class="space-y-6">
+            <!-- Orders userSummary was previously here, causing overwrite -->
+
+            <!-- Orders will be loaded here -->
+        </div>
+    </main>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full mx-4">
+            <h3 class="text-2xl font-serif font-bold mb-4">Write a Review</h3>
+            <form id="reviewForm" class="space-y-4">
+                <input type="hidden" id="reviewProductId">
+                <div>
+                    <label class="block text-sm font-bold uppercase tracking-widest mb-2">Rating</label>
+                    <div class="flex gap-4">
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="1" required
+                                class="mr-1">1</label>
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="2" required
+                                class="mr-1">2</label>
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="3" required
+                                class="mr-1">3</label>
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="4" required
+                                class="mr-1">4</label>
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="5" required
+                                class="mr-1">5</label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold uppercase tracking-widest mb-2">Comment</label>
+                    <textarea id="reviewComment" rows="4"
+                        class="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-brand-gold"
+                        placeholder="Share your experience..."></textarea>
+                </div>
+                <div class="flex justify-end gap-4 pt-4">
+                    <button type="button" onclick="closeReviewModal()"
+                        class="px-6 py-2 border border-gray-300 text-gray-600 text-xs uppercase tracking-widest hover:bg-gray-50 transition-colors">Cancel</button>
+                    <button type="submit"
+                        class="px-6 py-2 bg-brand-dark text-white text-xs uppercase tracking-widest hover:bg-brand-gold transition-colors">Submit
+                        Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Logout handler
+        document.getElementById('logoutBtn').onclick = async () => {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/login.html';
+        };
+
+        // --- Custom Dialog ---
+        function showDialog(title, message, onConfirm = null, showCancel = false) {
+            const existing = document.getElementById('customDialog');
+            if (existing) existing.remove();
+
+            const dialog = document.createElement('div');
+            dialog.id = 'customDialog';
+            dialog.className = 'fixed inset-0 z-[100] flex items-center justify-center px-4';
+            dialog.innerHTML = `
+            <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity opacity-0" id="dialogBackdrop"></div>
+            <div class="bg-white p-8 md:p-10 shadow-2xl max-w-md w-full relative z-10 transform scale-95 opacity-0 transition-all duration-300 border border-gray-100" id="dialogContent">
+              <h3 class="text-2xl font-serif font-bold mb-4 text-brand-dark">${title}</h3>
+              <p class="text-gray-600 mb-8 leading-relaxed">${message}</p>
+              <div class="flex justify-end gap-4">
+                ${showCancel ? `<button id="dialogCancel" class="px-6 py-3 text-xs uppercase tracking-widest font-bold text-gray-500 hover:text-black transition-colors">Cancel</button>` : ''}
+                <button id="dialogOk" class="bg-brand-dark text-white px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-colors shadow-lg">
+                  ${showCancel ? 'Confirm' : 'Close'}
+                </button>
+              </div>
+            </div>
+          `;
+            document.body.appendChild(dialog);
+
+            requestAnimationFrame(() => {
+                document.getElementById('dialogBackdrop').classList.remove('opacity-0');
+                document.getElementById('dialogContent').classList.remove('scale-95', 'opacity-0');
+            });
+
+            const close = () => {
+                document.getElementById('dialogBackdrop').classList.add('opacity-0');
+                document.getElementById('dialogContent').classList.add('scale-95', 'opacity-0');
+                setTimeout(() => dialog.remove(), 300);
+            };
+
+            document.getElementById('dialogOk').onclick = () => {
+                close();
+                if (onConfirm) onConfirm();
+            };
+
+            if (showCancel) {
+                document.getElementById('dialogCancel').onclick = close;
+            }
+        }
+
+        async function api(path, opts = {}) {
+            const res = await fetch(path, { credentials: 'include', headers: { 'Content-Type': 'application/json' }, ...opts });
+            if (!res.ok) {
+                if (res.status === 401 || res.status === 403) {
+                    window.location.replace('/login.html'); // Prevent back button
+                    return;
+                }
+                throw new Error((await res.json()).error || 'Request failed');
+            }
+            return res.json();
+        }
+
+        function getStatusBadgeClass(status) {
+            const statusClasses = {
+                'pending': 'bg-yellow-100 text-yellow-800 border-yellow-300',
+                'approved': 'bg-blue-100 text-blue-800 border-blue-300',
+                'delivered': 'bg-green-100 text-green-800 border-green-300',
+                'cancelled': 'bg-red-100 text-red-800 border-red-300'
+            };
+            return statusClasses[status] || 'bg-gray-100 text-gray-800 border-gray-300';
+        }
+
+        async function loadOrders() {
+            const container = document.getElementById('ordersContainer');
+
+            // Load User Summary First
+            try {
+                const summary = await api('/api/user/summary');
+                if (summary) {
+                    document.getElementById('summaryCount').innerText = summary.total_orders;
+                    document.getElementById('summaryTotal').innerText = '$' + Number(summary.total_spent).toFixed(2);
+                    document.getElementById('userSummary').classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error('Failed to load summary', err);
+            }
+
+            // Recommendations removed from here
+
+            try {
+                const orders = await api('/api/orders/my');
+
+                if (!orders || orders.length === 0) {
+                    container.innerHTML = `
+                <div class="bg-white p-12 text-center rounded shadow-sm border border-gray-100">
+                  <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                  </svg>
+                  <h3 class="text-xl font-serif font-bold mb-2">No Orders Yet</h3>
+                  <p class="text-gray-500 mb-6">Start shopping to see your orders here</p>
+                  <a href="/" class="inline-block bg-brand-dark text-white px-6 py-3 text-xs uppercase tracking-widest hover:bg-brand-gold transition-colors">Browse Products</a>
+                </div>
+              `;
+                    return;
+                }
+
+                container.innerHTML = orders.map(order => {
+                    const date = new Date(order.created_at).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+
+                    return `
+                <div class="bg-white p-6 rounded shadow-sm border border-gray-100">
+                  <div class="flex justify-between items-start mb-4 pb-4 border-b border-gray-100">
+                    <div>
+                      <h3 class="text-lg font-serif font-bold mb-1">Order #${order.id}</h3>
+                      <p class="text-sm text-gray-500">${date}</p>
+                    </div>
+                    <span class="px-4 py-1.5 text-xs font-bold uppercase tracking-widest border rounded-full ${getStatusBadgeClass(order.status)}">
+                      ${order.status}
+                    </span>
+                  </div>
+                  
+                  <div class="space-y-3 mb-4">
+                    ${order.items.map(item => `
+                      <div class="flex justify-between items-center text-sm">
+                        <div>
+                          <span class="font-medium">${item.name || `Product #${item.product_id}`}</span>
+                          <span class="text-gray-500 ml-2">× ${item.quantity}</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                          <span class="font-semibold">$${(item.quantity * Number(item.unit_price)).toFixed(2)}</span>
+                          ${order.status === 'delivered' ? `
+                            <button onclick="openReviewModal(${item.product_id})" class="text-xs text-brand-gold hover:text-brand-dark underline">
+                              Add Review
+                            </button>
+                          ` : ''}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                  
+                  <div class="pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <span class="text-sm uppercase tracking-widest text-gray-600">Total</span>
+                    <span class="text-xl font-serif font-bold">$${Number(order.total).toFixed(2)}</span>
+                  </div>
+                </div>
+              `;
+                }).join('');
+
+            } catch (e) {
+                container.innerHTML = `
+              <div class="bg-red-50 border border-red-200 text-red-800 p-6 rounded">
+                <p class="font-semibold mb-2">Failed to load orders</p>
+                <p class="text-sm">${e.message}</p>
+              </div>
+            `;
+            }
+        }
+
+        // Review Modal Functions
+        window.openReviewModal = (productId) => {
+            document.getElementById('reviewProductId').value = productId;
+            document.getElementById('reviewModal').classList.remove('hidden');
+            document.getElementById('reviewModal').classList.add('flex');
+        };
+
+        window.closeReviewModal = () => {
+            document.getElementById('reviewModal').classList.add('hidden');
+            document.getElementById('reviewModal').classList.remove('flex');
+            document.getElementById('reviewForm').reset();
+        };
+
+        document.getElementById('reviewForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const productId = document.getElementById('reviewProductId').value;
+            const rating = document.querySelector('input[name="rating"]:checked')?.value;
+            const comment = document.getElementById('reviewComment').value;
+
+            try {
+                await api('/api/reviews', {
+                    method: 'POST',
+                    body: JSON.stringify({ product_id: productId, rating, comment })
+                });
+                closeReviewModal();
+                showDialog('Success', 'Review submitted successfully!');
+            } catch (e) {
+                showDialog('Error', e.message);
+            }
+        };
+
+        // Check authentication before loading orders
+        async function checkAuth() {
+            try {
+                const { user } = await api('/api/auth/me');
+                if (!user || user.role !== 'buyer') {
+                    window.location.replace('/login.html');
+                    return false;
+                }
+                return true;
+            } catch (e) {
+                window.location.replace('/login.html');
+                return false;
+            }
+        }
+
+        // Load orders on page load only if authenticated
+        (async () => {
+            const isAuth = await checkAuth();
+            if (isAuth) {
+                loadOrders();
+            }
+        })();
+    </script>
+</body>
+
+</html>

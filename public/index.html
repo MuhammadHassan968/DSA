@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCart · Luxury Redefined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lato', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#1a1a1a',
+              gold: '#D4AF37',
+              light: '#f9f9f9',
+              accent: '#8c8c8c'
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 1s ease-out forwards',
+            'slide-up': 'slideUp 0.8s ease-out forwards',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+
+<body class="bg-brand-light text-brand-dark antialiased font-sans selection:bg-brand-gold selection:text-white">
+
+  <!-- Navigation -->
+  <nav class="fixed w-full z-50 transition-all duration-300 glass border-b border-gray-100" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="/"
+        class="text-lg md:text-2xl font-serif font-bold tracking-wider hover:text-brand-gold transition-colors">SMARTCART</a>
+
+      <div class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-widest font-medium text-gray-600">
+        <a href="#collections" class="hover:text-black transition-colors">Collections</a>
+        <a href="#shop" class="hover:text-black transition-colors">Shop</a>
+        <a href="#about" class="hover:text-black transition-colors">About</a>
+      </div>
+
+      <div class="flex items-center space-x-2 md:space-x-6">
+        <div class="relative hidden sm:block group">
+          <input id="search" type="text" placeholder="Search..."
+            class="bg-transparent border-b border-gray-300 focus:border-brand-gold outline-none w-32 focus:w-48 transition-all text-sm py-1" />
+          <button id="searchBtn" class="absolute right-0 top-1 text-gray-400 hover:text-brand-gold"><svg class="w-4 h-4"
+              fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg></button>
+        </div>
+
+        <div id="authLinks" class="flex items-center space-x-3 md:space-x-6">
+          <a href="/login.html"
+            class="text-xs uppercase tracking-widest hover:text-brand-gold transition-colors">Login</a>
+        </div>
+
+        <button id="openCart" class="relative group">
+          <svg class="w-6 h-6 text-gray-800 group-hover:text-brand-gold transition-colors" fill="none"
+            stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span id="cartCount"
+            class="absolute -top-2 -right-2 bg-brand-gold text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop"
+        class="w-full h-full object-cover brightness-[0.7]" alt="Luxury Fashion" />
+    </div>
+    <div class="relative z-10 text-center text-white px-4 animate-slide-up">
+      <p class="text-sm md:text-base uppercase tracking-[0.3em] mb-4 text-brand-gold">Spring / Summer 2025</p>
+      <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight">Elegance is an<br />Attitude</h1>
+      <a href="#shop"
+        class="inline-block border border-white px-8 py-3 text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300">Discover
+        Collection</a>
+    </div>
+  </header>
+
+  <!-- Collections -->
+  <section id="collections" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-serif font-bold mb-3">Curated Collections</h2>
+        <div class="w-16 h-0.5 bg-brand-gold mx-auto"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="group relative h-[500px] overflow-hidden cursor-pointer collection-card" data-category="Apparel"
+          onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">
+          <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1000&auto=format&fit=crop"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Apparel" />
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+          <div class="absolute bottom-8 left-8 text-white">
+            <h3 class="text-2xl font-serif italic">Apparel</h3>
+            <p
+              class="text-sm uppercase tracking-wider mt-2 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+              View Collection</p>
+          </div>
+        </div>
+        <div class="group relative h-[500px] overflow-hidden cursor-pointer md:-mt-12 collection-card"
+          data-category="Accessories" onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=1000&auto=format&fit=crop"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            alt="Accessories" />
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+          <div class="absolute bottom-8 left-8 text-white">
+            <h3 class="text-2xl font-serif italic">Accessories</h3>
+            <p
+              class="text-sm uppercase tracking-wider mt-2 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+              View Collection</p>
+          </div>
+        </div>
+        <div class="group relative h-[500px] overflow-hidden cursor-pointer collection-card" data-category="Electronics"
+          onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000&auto=format&fit=crop"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            alt="Electronics" />
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+          <div class="absolute bottom-8 left-8 text-white">
+            <h3 class="text-2xl font-serif italic">Electronics</h3>
+            <p
+              class="text-sm uppercase tracking-wider mt-2 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+              View Collection</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommendations Section (Hidden by default, shown via JS) -->
+  <section id="recommendationsSection" class="py-20 bg-white hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-serif font-bold mb-3">Recommended For You</h2>
+        <p class="text-gray-500 font-light mb-3">Curated selections based on your unique taste.</p>
+        <div class="w-16 h-0.5 bg-brand-gold mx-auto"></div>
+      </div>
+      <div id="recommendationsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section id="shop" class="py-20 bg-brand-light">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex justify-between items-end mb-12">
+        <div>
+          <h2 class="text-3xl font-serif font-bold mb-2">Latest Arrivals</h2>
+          <p class="text-gray-500 font-light">Exquisite items selected for you.</p>
+        </div>
+        <div class="relative z-20">
+          <button id="categoryDropdownBtn"
+            onclick="document.getElementById('categoryDropdownMenu').classList.toggle('hidden')"
+            class="text-sm uppercase tracking-widest border-b border-black pb-1 hover:text-brand-gold hover:border-brand-gold transition-colors flex items-center gap-2">
+            View All
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div id="categoryDropdownMenu"
+            class="absolute right-0 top-full mt-2 w-48 bg-white shadow-xl border border-gray-100 hidden animate-fade-in">
+            <a href="#"
+              class="category-filter block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-gold transition-colors uppercase tracking-wider"
+              data-category="">View All</a>
+            <a href="#"
+              class="category-filter block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-gold transition-colors uppercase tracking-wider"
+              data-category="Apparel">Apparel</a>
+            <a href="#"
+              class="category-filter block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-gold transition-colors uppercase tracking-wider"
+              data-category="Accessories">Accessories</a>
+            <a href="#"
+              class="category-filter block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-gold transition-colors uppercase tracking-wider"
+              data-category="Electronics">Electronics</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story -->
+  <section id="about" class="py-24 bg-brand-dark text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+      <img src="https://images.unsplash.com/photo-1507085226465-2a30cc79440f?q=80&w=1000&auto=format&fit=crop"
+        class="w-full h-full object-cover" />
+    </div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-4xl font-serif font-bold mb-6">The Art of Living</h2>
+        <p class="text-gray-400 leading-relaxed mb-8 font-light text-lg">
+          SmartCart is not just a marketplace; it is a curation of the finest things in life.
+          We believe in quality over quantity, timelessness over trends, and elegance in every detail.
+        </p>
+        <div id="storyContent" class="hidden text-gray-400 leading-relaxed mb-8 font-light text-sm space-y-4">
+          <p>Founded in 2024, SmartCart began with a simple mission: to bring the world's most exquisite items to
+            discerning clients. From the ateliers of Paris to the workshops of Milan, we scour the globe for products
+            that tell a story.</p>
+          <p>Our commitment to sustainability and ethical sourcing ensures that every purchase you make supports
+            craftsmanship and responsible production. Join us on this journey of discovery and refinement.</p>
+        </div>
+        <button
+          onclick="document.getElementById('storyContent').classList.toggle('hidden'); this.textContent = this.textContent === 'Read Our Story' ? 'Show Less' : 'Read Our Story'"
+          class="border border-white px-8 py-3 text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all">Read
+          Our Story</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ, Support & Shipping Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-serif font-bold mb-3">Customer Care</h2>
+        <div class="w-16 h-0.5 bg-brand-gold mx-auto"></div>
+      </div>
+
+      <!-- FAQ -->
+      <div id="faq" class="mb-12 scroll-mt-24">
+        <h3 class="text-xl font-serif font-bold mb-6 flex items-center">
+          <svg class="w-5 h-5 mr-2 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+            </path>
+          </svg>
+          Frequently Asked Questions
+        </h3>
+        <div class="space-y-4">
+          <div class="border border-gray-200 rounded-sm overflow-hidden">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+              <span class="font-medium text-sm uppercase tracking-wider">How do I track my order?</span>
+              <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-sm text-gray-600 leading-relaxed">
+              Once your order ships, you'll receive a tracking number via email. You can also view your order status by
+              logging into your account and visiting the Orders page.
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded-sm overflow-hidden">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+              <span class="font-medium text-sm uppercase tracking-wider">Are all products authentic?</span>
+              <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-sm text-gray-600 leading-relaxed">
+              Yes, we guarantee 100% authenticity on all products. Every item comes with original packaging and
+              certificates of authenticity where applicable.
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded-sm overflow-hidden">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+              <span class="font-medium text-sm uppercase tracking-wider">What payment methods do you accept?</span>
+              <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-sm text-gray-600 leading-relaxed">
+              We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and bank transfers for
+              high-value purchases.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support -->
+      <div id="support" class="mb-12 scroll-mt-24">
+        <h3 class="text-xl font-serif font-bold mb-6 flex items-center">
+          <svg class="w-5 h-5 mr-2 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z">
+            </path>
+          </svg>
+          Customer Support
+        </h3>
+        <div class="space-y-4">
+          <div class="border border-gray-200 rounded-sm overflow-hidden">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+              <span class="font-medium text-sm uppercase tracking-wider">How can I contact customer service?</span>
+              <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-sm text-gray-600 leading-relaxed">
+              Our concierge team is available 24/7 via live chat, email at support@smartcart.com, or phone at +1 (800)
+              LUXURY-1. We typically respond within 2 hours.
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded-sm overflow-hidden">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+              <span class="font-medium text-sm uppercase tracking-wider">Do you offer personal shopping services?</span>
+              <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-sm text-gray-600 leading-relaxed">
+              Yes! Our personal shopping service is complimentary for all customers. Contact us to schedule a one-on-one
+              consultation with our style experts.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipping & Returns -->
+      <div id="shipping" class="scroll-mt-24">
+        <h3 class="text-xl font-serif font-bold mb-6 flex items-center">
+          <svg class="w-5 h-5 mr-2 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+          </svg>
+          Shipping & Returns
+        </h3>
+        <div class="space-y-4">
+          <div class="border border-gray-200 rounded-sm overflow-hidden">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+              <span class="font-medium text-sm uppercase tracking-wider">What are your shipping options?</span>
+              <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-sm text-gray-600 leading-relaxed">
+              We offer complimentary standard shipping (5-7 business days) on all orders. Express shipping (2-3 days)
+              and overnight delivery are available for an additional fee. International shipping available to select
+              countries.
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded-sm overflow-hidden">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+              <span class="font-medium text-sm uppercase tracking-wider">What is your return policy?</span>
+              <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-sm text-gray-600 leading-relaxed">
+              We accept returns within 30 days of delivery for unworn, unused items in original packaging. All returns
+              are free with our prepaid return label. Refunds are processed within 5-7 business days of receiving your
+              return.
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded-sm overflow-hidden">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+              <span class="font-medium text-sm uppercase tracking-wider">Do you ship internationally?</span>
+              <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-sm text-gray-600 leading-relaxed">
+              Yes, we ship to over 100 countries worldwide. International shipping times vary by destination (typically
+              7-14 business days). Customs duties and taxes are the responsibility of the recipient.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+      <div class="md:col-span-4">
+        <a href="/" class="text-2xl font-serif font-bold tracking-wider block mb-6">SMARTCART</a>
+        <p class="text-gray-500 text-sm leading-relaxed">Redefining luxury e-commerce with a focus on quality,
+          authenticity, and exceptional service.</p>
+      </div>
+      <div class="md:col-span-4">
+        <h4 class="text-sm font-bold uppercase tracking-widest mb-6">Support</h4>
+        <ul class="space-y-3 text-sm text-gray-600">
+          <li><a href="#support" class="hover:text-brand-gold">Contact Us</a></li>
+          <li><a href="#shipping" class="hover:text-brand-gold">Shipping & Returns</a></li>
+          <li><a href="#faq" class="hover:text-brand-gold">FAQ</a></li>
+          <li><a href="#" class="hover:text-brand-gold">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-4">
+        <h4 class="text-sm font-bold uppercase tracking-widest mb-6">Newsletter</h4>
+        <p class="text-sm text-gray-600 mb-4">Subscribe to receive updates, access to exclusive deals, and more.</p>
+        <form class="flex border-b border-gray-300 pb-2">
+          <input type="email" placeholder="Enter your email" class="w-full outline-none text-sm placeholder-gray-400" />
+          <button class="text-xs font-bold uppercase tracking-widest hover:text-brand-gold">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 text-center text-xs text-gray-400 uppercase tracking-widest">
+      &copy; <span id="year"></span> SmartCart. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div id="cartPanel"
+    class="fixed inset-y-0 right-0 w-full sm:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-500 z-[60] flex flex-col">
+    <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+      <h2 class="text-xl font-serif font-bold">Shopping Bag</h2>
+      <button id="closeCart" class="text-gray-400 hover:text-black transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- Cart items -->
+    </div>
+    <div class="p-6 bg-gray-50 border-t border-gray-100">
+      <div class="flex justify-between items-center mb-4">
+        <span class="text-sm text-gray-600 uppercase tracking-widest">Subtotal</span>
+        <span id="cartTotal" class="text-xl font-serif font-bold">$0.00</span>
+      </div>
+      <p class="text-xs text-gray-500 mb-6 text-center">Shipping & taxes calculated at checkout</p>
+      <button id="checkoutBtn"
+        class="w-full bg-black text-white py-4 uppercase tracking-widest text-xs font-bold hover:bg-brand-gold transition-colors">Proceed
+        to Checkout</button>
+    </div>
+  </div>
+  <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-[55] hidden opacity-0 transition-opacity duration-500"></div>
+
+  <!-- Chat Widget -->
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end">
+    <div id="chatPanel"
+      class="bg-white w-80 sm:w-96 rounded-lg shadow-2xl mb-4 hidden overflow-hidden border border-gray-100 transform origin-bottom-right transition-all duration-300">
+      <div class="bg-brand-dark text-white p-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+          <span class="font-serif italic">Concierge</span>
+        </div>
+        <button id="closeChat" class="text-gray-400 hover:text-white">&times;</button>
+      </div>
+      <div id="chatLog" class="h-80 overflow-y-auto p-4 space-y-3 bg-gray-50 text-sm">
+        <div class="text-center text-xs text-gray-400 my-2">Today</div>
+        <div class="flex justify-start">
+          <div
+            class="bg-white border border-gray-200 p-3 rounded-tr-lg rounded-br-lg rounded-bl-lg max-w-[85%] shadow-sm">
+            Hello! How can I assist you with your shopping today?</div>
+        </div>
+      </div>
+      <div class="p-3 bg-white border-t border-gray-100 flex gap-2">
+        <input id="chatInput"
+          class="flex-1 bg-gray-50 border-0 rounded-full px-4 py-2 text-sm focus:ring-1 focus:ring-brand-gold outline-none"
+          placeholder="Type a message..." />
+        <button id="chatSend"
+          class="bg-brand-dark text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-brand-gold transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8">
+            </path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <button id="chatToggle"
+      class="bg-brand-dark text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:bg-brand-gold transition-all hover:scale-110">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z">
+        </path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="fixed inset-0 z-[70] hidden items-center justify-center px-4">
+    <div id="productModalBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity opacity-0">
+    </div>
+    <div id="productModalContent"
+      class="bg-white max-w-4xl w-full relative z-10 transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto">
+      <button id="closeProductModal"
+        class="absolute top-4 right-4 z-20 text-gray-400 hover:text-black transition-colors bg-white rounded-full p-2 shadow-lg">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="grid md:grid-cols-2 gap-0">
+        <!-- Product Image -->
+        <div class="bg-gray-100 aspect-square md:aspect-auto">
+          <img id="modalProductImage" src="" alt="" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Product Details -->
+        <div class="p-8 md:p-12 flex flex-col justify-center">
+          <p id="modalProductCategory" class="text-xs text-gray-500 uppercase tracking-wider mb-2"></p>
+          <h2 id="modalProductTitle" class="text-3xl md:text-4xl font-serif font-bold mb-4"></h2>
+          <p id="modalProductPrice" class="text-2xl font-serif text-brand-gold mb-6"></p>
+
+          <div class="mb-8">
+            <h3 class="text-sm uppercase tracking-widest font-bold mb-3">Description</h3>
+            <p id="modalProductDescription" class="text-gray-600 leading-relaxed"></p>
+          </div>
+
+          <button id="modalAddToCart"
+            class="w-full bg-brand-dark text-white py-4 uppercase tracking-widest text-xs font-bold hover:bg-brand-gold transition-all duration-300 shadow-lg hover:shadow-xl">
+            Add to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+
+</html>
