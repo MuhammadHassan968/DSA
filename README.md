@@ -197,13 +197,3 @@ Visit **http://localhost:3000**.
 
 ---
 
-## 👥 Team Members
-
-**SEMESTER PROJECT BESE 30BC**
-- [Name Placeholder]
-- [Name Placeholder]
-- [Name Placeholder]
-- [Name Placeholder]
-
----
-*Built for CS-220: Database Systems | Fall 2024*
