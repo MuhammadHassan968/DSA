@@ -6,12 +6,6 @@
 ![Express](https://img.shields.io/badge/Express-4.19-lightgrey.svg)
 ![AI](https://img.shields.io/badge/AI-Gemini%201.5-purple.svg)
 
-> **CS-220 Database Systems Semester Project**
->
-> **Project**: Functional Database-Driven Application
-> **Theme**: Complex Engineering Problem (CEP)
-> **Institution**: BESE 30BC, Fall 2024
-> **Instructor**: Asst. Prof. Dr. Muhammad Kamran Khan
 
 ---
 
@@ -34,7 +28,7 @@ It features a **GenAI-powered Chatbot** (Google Gemini) for customer support, **
 
 ---
 
-## 🎓 CEP Report (Academic Compliance)
+## 🎓 Academic Compliance
 
 This project strictly adheres to the **Complex Engineering Problem (CEP)** guidelines for CS-220.
 
