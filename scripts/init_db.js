@@ -18,6 +18,11 @@ async function init() {
 
     try {
         console.log('Connected to MySQL.');
+        const dbName = process.env.DB_NAME || 'smartcart';
+        await connection.query(`CREATE DATABASE IF NOT EXISTS ${dbName}`);
+        await connection.query(`USE ${dbName}`);
+        console.log(`Database '${dbName}' created/selected.`);
+
         const schemaPath = path.join(__dirname, '../sql/schema.sql');
         const schemaSql = fs.readFileSync(schemaPath, 'utf8');
 

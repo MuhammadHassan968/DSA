@@ -10,6 +10,8 @@ import reviewRoutes from './routes/reviews.js';
 import analyticsRoutes from './routes/analytics.js';
 import chatbotRoutes from './routes/chatbot.js';
 import userSummaryRoutes from './routes/user_summary.js';
+import cartRoutes from './routes/cart.js';
+import recommendationRoutes from './routes/recommendations.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,6 +30,8 @@ app.use('/api/reviews', reviewRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/chat', chatbotRoutes);
 app.use('/api/user/summary', userSummaryRoutes);
+app.use('/api/cart', cartRoutes);
+app.use('/api/recommendations', recommendationRoutes);
 
 app.get('/health', (req, res) => res.json({ ok: true }));
 

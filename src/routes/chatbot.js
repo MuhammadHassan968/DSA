@@ -17,7 +17,7 @@ router.post('/', async (req, res) => {
     );
 
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: 'models/gemini-2.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
     const prompt = `You are SmartCart Assistant. Use the following product catalog to answer user questions succinctly. If asked for recommendations, consider best value and availability.\nProducts JSON: ${JSON.stringify(products)}\nUser: ${message}`;
 
@@ -38,8 +38,10 @@ router.post('/', async (req, res) => {
 
     res.json({ reply: text });
   } catch (e) {
-    console.error(e);
-    res.status(500).json({ error: 'Chat error' });
+    console.error('Gemini API Error:', e.message);
+    // Fallback Mock Response so the app doesn't break for the user
+    const mockReply = "I'm currently unable to reach my brain (Google Gemini), but I can still help you browse! Try searching for 'headphones' or check out our 'Electronics' collection.";
+    res.json({ reply: `<strong>(Fallback Mode)</strong><br>${mockReply}` });
   }
 });
 
